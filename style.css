@@ -1,0 +1,301 @@
+body{
+  display: grid;
+  height: 100vh;
+  margin: 0;
+  padding: 30px;
+  grid-template-areas:
+  "headerMAIN headerMAIN"
+  "sidebarMAIN contentMAIN"
+  "sidebarMAIN footerMAIN";
+  grid-template-rows: 50px 1fr 40px;
+  grid-template-columns: 1fr 5fr;
+  gap: 10px;
+}
+/*######################################################*/
+/*######################################################*/
+/*######################################################*/
+/*-----------------------HEADER-------------------------*/
+.headerMAIN{
+  grid-area: headerMAIN;
+  border: 2px solid black;
+}
+/*-----------------------HEADER-------------------------*/
+/*######################################################*/
+/*----------------------SIDEBAR-------------------------*/
+.sidebarMAIN{
+  grid-area: sidebarMAIN;
+  display: grid;
+  border: 2px solid black;
+  grid-template-areas: 
+  "sidebarTITLE"
+  "sidebarCONTENT";
+  grid-template-rows: 30px 1fr;
+}
+.sidebarTITLE{
+  grid-area: sidebarTITLE;
+  background-color: darkgray;
+}
+.sidebarCONTENT{
+  grid-area: sidebarCONTENT;
+}
+.sidebarCONTENT button{
+  width: 100%;
+  height: 30px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+/*----------------------SIDEBAR-------------------------*/
+/*######################################################*/
+/*----------------------CONTENT-------------------------*/
+.contentMAIN{
+  grid-area: contentMAIN;
+  display: grid;
+  border: 2px solid black;
+  grid-template-areas: 
+  "contentTITLE"
+  "contentCONTENT";
+  grid-template-rows: 30px 1fr;
+
+}
+.contentTITLE{
+  grid-area: contentTITLE;
+  background-color: hsla(128, 29%, 79%, 1);
+}
+.contentCONTENT{
+  grid-area: contentCONTENT;
+  display: grid;
+  grid-template-areas: 
+  "activitySelector contentResultViewer";
+  grid-template-columns: 1fr 5fr;
+  gap: 16px;
+  padding: 20px;
+  background-color: hsla(128, 28%, 40%, 1);
+}
+.activitySelector{
+  grid-area: activitySelector;
+  display: grid;
+  grid-template-areas: 
+  "selectorTitle"
+  "activities";
+  grid-template-rows: 30px minmax(100px, 200px);
+  
+}
+.selectorTitle{
+  grid-area: selectorTitle;
+  background-color: hsla(235, 0%, 88%, 1);
+  
+}
+.activities{
+  grid-area: activities;
+  min-height: 0;
+  overflow-y: scroll;
+  background-color: hsla(235, 0%, 98%, 1);
+}
+.activities button{
+  width: 100%;
+  height: 40px;
+  border: none;
+  background-color: hsla(235, 0%, 93%, 1);
+  border-radius: 5px;
+  margin-top: 5px;
+}
+.contentResultViewer{
+  grid-area: contentResultViewer;
+  display: grid;
+
+  grid-template-areas: 
+  "resultViewerTitle"
+  "resultViewerContent";
+  grid-template-rows: 30px 1fr;
+}
+.resultViewerTitle{
+  grid-area: resultViewerTitle;
+  background-color: hsla(235, 0%, 88%, 1);
+}
+.resultViewerContent{
+  grid-area: resultViewerContent;
+  background-color: hsla(235, 0%, 98%, 1);
+  padding: 10px;
+}
+/*----------------------CONTENT-------------------------*/
+/*######################################################*/
+/*----------------------FOOTER-------------------------*/
+.footerMAIN{
+  grid-area: footerMAIN;
+  border: 2px solid black;
+}
+/*----------------------FOOTER-------------------------*/
+/*######################################################*/
+
+.hidden{
+  display: none;
+}
+
+
+/*****DARK MODE TOGGLE****/
+.darkRedMode {
+  background: black;
+  color: white; /* default text color for all */
+  transition: all 0.3s ease;
+}
+
+/* HEADER */
+.darkRedMode .headerMAIN {
+  background-color: #3D070775;
+  border-color: red;
+  color: red;
+}
+
+/* SIDEBAR */
+.darkRedMode .sidebarMAIN {
+  background-color: black;
+  border-color: red;
+  color: red;
+}
+.darkRedMode .sidebarTITLE {
+  background-color: darkred;
+  color: white;
+}
+.darkRedMode .sidebarCONTENT {
+  background-color: #3D070775;
+  color: white;
+}
+.darkRedMode .sidebarCONTENT button {
+  background-color: red;
+  color: white;
+}
+
+/* CONTENT */
+.darkRedMode .contentMAIN {
+  background-color: black;
+  border-color: red;
+  color: white;
+}
+.darkRedMode .contentTITLE {
+  background-color: darkred;
+  color: white;
+}
+.darkRedMode .contentCONTENT {
+  background-color: #3D070775;
+  color: white;
+}
+.darkRedMode .activitySelector {
+  background-color: #561616;
+  color: white;
+}
+.darkRedMode .selectorTitle {
+  background-color: darkred;
+  color: white;
+}
+.darkRedMode .activities {
+  background-color: #561616;
+  color: white;
+}
+.darkRedMode .activities button {
+  background-color: red;
+  color: white;
+}
+.darkRedMode .contentResultViewer {
+  background-color: black;
+  color: white;
+}
+.darkRedMode .resultViewerTitle {
+  background-color: darkred;
+  color: white;
+}
+.darkRedMode .resultViewerContent {
+  background-color: #561616;
+  color: white;
+}
+
+/* FOOTER */
+.darkRedMode .footerMAIN {
+  background-color: #3D070775;
+  border-color: red;
+  color: red;
+}
+
+/****JUST DARK MODE****/
+
+.darkMode {
+  background: black;
+  color: white; /* default text color for all */
+  transition: all 0.3s ease;
+}
+
+/* HEADER */
+.darkMode .headerMAIN {
+  background-color: #3D070775;
+  border-color: red;
+  color: red;
+}
+
+/* SIDEBAR */
+.darkMode .sidebarMAIN {
+  background-color: black;
+  border-color: red;
+  color: red;
+}
+.darkMode .sidebarTITLE {
+  background-color: darkred;
+  color: white;
+}
+.darkMode .sidebarCONTENT {
+  background-color: #3D070775;
+  color: white;
+}
+.darkMode .sidebarCONTENT button {
+  background-color: red;
+  color: white;
+}
+
+/* CONTENT */
+.darkMode .contentMAIN {
+  background-color: black;
+  border-color: red;
+  color: white;
+}
+.darkMode .contentTITLE {
+  background-color: darkred;
+  color: white;
+}
+.darkMode .contentCONTENT {
+  background-color: #3D070775;
+  color: white;
+}
+.darkMode .activitySelector {
+  background-color: #561616;
+  color: white;
+}
+.darkMode .selectorTitle {
+  background-color: darkred;
+  color: white;
+}
+.darkMode .activities {
+  background-color: #561616;
+  color: white;
+}
+.darkMode .activities button {
+  background-color: red;
+  color: white;
+}
+.darkMode .contentResultViewer {
+  background-color: black;
+  color: white;
+}
+.darkMode .resultViewerTitle {
+  background-color: darkred;
+  color: white;
+}
+.darkMode .resultViewerContent {
+  background-color: #561616;
+  color: white;
+}
+
+/* FOOTER */
+.darkMode .footerMAIN {
+  background-color: #3D070775;
+  border-color: red;
+  color: red;
+}

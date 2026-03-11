@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="style.css">
+  <title>Document</title>
+</head>
+<body>
+<!---->
+
+<!--HEADER-->
+<div class="headerMAIN"></div>
+<!--HEADER-->
+<!--===============================================-->
+<!--SIDEBAR-->
+<div class="sidebarMAIN">
+  <div class="sidebarTITLE">Select Exercise</div>
+    <div class="sidebarCONTENT">
+  <button id="exercise1">Exercise1</button>
+  <button id="exercise2">Exercise2</button>
+  <button id="exercise3">Exercise3</button>
+  <button id="exercise4">Exercise4</button>
+    </div>
+</div>
+<!--SIDEBAR-->
+<!--================================================-->
+<!--CONTENT-->
+<div class="contentMAIN">
+  <div class="contentTITLE">Content</div>
+  <div class="contentCONTENT">
+    <div class="activitySelector">
+      <div class="selectorTitle"><span id="currentExercise">Exercise Num</span></div>
+    <div class="activities">
+    <div class="hidden" id="idOfSelector1">
+      <button id="activity1of1">Activity 1</button>
+    </div>
+    
+    <div class="hidden" id="idOfSelector2">
+      <button id="activity1of2">Activity 1</button>
+      <button id="activity2of2">Activity 2</button>
+      <button id="activity3of2">Activity 3</button>
+      <button id="activity4of2">Activity 4</button>
+      <button id="activity5of2">Activity 5</button>
+      <button id="activity6of2">Activity 6</button>
+      <button id="activity7of2">Activity 7</button>
+    </div>
+    
+    <div class="hidden" id="idOfSelector3">
+      <button id="activity1of3">Activity 1</button>
+      <button id="activity2of3">Activity 2</button>
+      <button id="activity3of3">Activity 3</button>
+      <button id="activity4of3">Activity 4</button>
+      <button id="activity5of3">Activity 5</button>
+      <button id="activity6of3">Activity 6</button>
+      <button id="activity7of3">Activity 7</button>
+      <button id="activity8of3">Activity 8</button>
+    </div>
+    
+    <div class="hidden" id="idOfSelector4">
+      <button id="activity1of4">Activity 1</button>
+      </div>
+    </div>
+  </div>
+    
+      <div class="contentResultViewer">
+        <div class="resultViewerTitle">This section shows necessary results and informations</div>
+        <div class="resultViewerContent" id="idOfresultViewerContent">
+          
+<div class="hidden" id="resultOfEx1">
+<div id="ex1Act1"></div>
+</div>
+          
+<div class="hidden" id="resultOfEx2">
+ <div id="ex2Act1"></div>
+ <div id="ex2Act2"></div>
+ <div id="ex2Act3"></div>
+ <div id="ex2Act4"></div>
+ <div id="ex2Act5"></div>
+ <div id="ex2Act6"></div>
+ <div id="ex2Act7"></div>
+</div>
+
+<div class="hidden" id="resultOfEx3">
+  <div id="ex3Act1">
+    <h3>This button just activates Dark mode On. Refresh website if you want to go back in default.</h3>
+    <button id="darkModeBtn">Dark Mode</button>
+  </div>
+  
+  <div id="ex3Act2">
+    <h3>Button can toggle On/Off</h3>
+    <button id="darkModeToggle">Dark Mode</button>
+  </div>
+  
+  <div id="ex3Act3">
+    <button id="addListBtn">Add</button>
+    <button id="addListBtnWithName">Add w/Name (optional)</button>
+    <ul id="myList">
+      
+    </ul>
+  </div>
+  
+  <div id="ex3Act4">
+    <h4>This will completely remove the paragraph, refresh if you wish to try again.</h4>
+    <input type="text" id="inputField" placeholder="Type Here...">
+    <button id="paragPrint">Print</button>
+    <p id="paragResult">
+      it will apear here...
+    </p>
+    <button id="removeParag">Remove Paragraph</button>
+  </div>
+  
+  <div id="ex3Act5">
+    <input type="text" placeholder="Type here..." id="act5inputfield">
+    <p>Word Count: <span id="count">0</span> </p>
+  </div>
+  <div id="ex3Act6">
+    <div style="background-color: orange; height: 120px; width: 250px; margin: 0 auto; padding: 10px;">
+      <input type="number" placeholder="Enter Num1" id="num1" style="background-color: white; color: black;">
+      <input type="number" placeholder="Enter Num2" id="num2" style="background-color: white; color: black;">
+      
+      <br>
+      <button id="addNums">Add</button>
+      <p>Answer: <span id="answerOfNum"></span> </p>
+    </div>
+  </div>
+  
+  <div id="ex3Act7">
+    <img src="image1.jpg" id="myImage" width="300px">
+    <button id="changeImage">Change Image</button>
+  </div>
+  
+  <div id="ex3Act8">
+    <input id="taskInput" placeholder="Enter a task">
+<button id="addBtn">Add</button>
+
+<ul id="taskList"></ul>
+  </div>
+</div>
+
+  <div id="ex4Act1" class="hidden">
+    <input id="quiz" placeholder="Quiz Average">
+<input id="exam" placeholder="Exam Score">
+<input id="mco" placeholder="MCO Score">
+
+<button id="calc">Calculate Grade</button>
+<button id="reset">Reset</button>
+
+<p id="final"></p>
+<p id="grade"></p>
+  </div>
+        </div>
+      </div>
+  </div>
+</div>
+<!--CONTENT-->
+<!--=================================================-->
+<!--FOOTER-->
+<div class="footerMAIN"></div>
+<!--FOOTER-->
+
+  
+  
+  
+  
+  
+  <script src="main.js"></script>
+</body>
+</html>
