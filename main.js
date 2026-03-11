@@ -339,50 +339,60 @@ activity1of4.addEventListener("click", event =>{
 })
 
 /*Aaaaaaa**/
-const quiz = document.getElementById("quiz")
-const exam = document.getElementById("exam")
-const mco = document.getElementById("mco")
+const quizContainer = document.getElementById("quizContainer")
+const examContainer = document.getElementById("examContainer")
+const mcoContainer = document.getElementById("mcoContainer")
 
 const final = document.getElementById("final")
 const grade = document.getElementById("grade")
 
+// Helper to add input dynamically
+const addInput = (container) => {
+  const input = document.createElement("input")
+  input.type = "number"
+  input.placeholder = "Enter score"
+  input.min = 0
+  input.max = 100
+  container.appendChild(input)
+}
+
+// Buttons to add more scores
+document.getElementById("addQuiz").addEventListener("click", () => addInput(quizContainer))
+document.getElementById("addExam").addEventListener("click", () => addInput(examContainer))
+document.getElementById("addMCO").addEventListener("click", () => addInput(mcoContainer))
+
+// Function to calculate average from container inputs
+const average = (container) => {
+  const inputs = container.querySelectorAll("input")
+  const nums = Array.from(inputs).map(i => Number(i.value)).filter(n => !isNaN(n))
+  if (nums.length === 0) return 0
+  return nums.reduce((a, b) => a + b, 0) / nums.length
+}
+
+// Calculate final grade
 document.getElementById("calc").addEventListener("click", () => {
+  const qAvg = average(quizContainer)
+  const eAvg = average(examContainer)
+  const mAvg = average(mcoContainer)
   
-  let q = Number(quiz.value)
-  let e = Number(exam.value)
-  let m = Number(mco.value)
-  
-  let result = (q * 0.20) + (e * 0.30) + (m * 0.50)
+  const result = (qAvg * 0.2) + (eAvg * 0.3) + (mAvg * 0.5)
   
   final.textContent = "Final Grade: " + result.toFixed(2)
   
-  if (result >= 90) {
-    grade.textContent = "Grade: A"
-  }
-  else if (result >= 80) {
-    grade.textContent = "Grade: B"
-  }
-  else if (result >= 70) {
-    grade.textContent = "Grade: C"
-  }
-  else if (result >= 60) {
-    grade.textContent = "Grade: D"
-  }
-  else {
-    grade.textContent = "Grade: F"
-  }
-  
+  if (result >= 90) grade.textContent = "Grade: A"
+  else if (result >= 80) grade.textContent = "Grade: B"
+  else if (result >= 70) grade.textContent = "Grade: C"
+  else if (result >= 60) grade.textContent = "Grade: D"
+  else grade.textContent = "Grade: F"
 })
 
+// Reset everything
 document.getElementById("reset").addEventListener("click", () => {
-  
-  quiz.value = ""
-  exam.value = ""
-  mco.value = ""
-  
+  quizContainer.innerHTML = ""
+  examContainer.innerHTML = ""
+  mcoContainer.innerHTML = ""
   final.textContent = ""
   grade.textContent = ""
-  
 })
 }
 
